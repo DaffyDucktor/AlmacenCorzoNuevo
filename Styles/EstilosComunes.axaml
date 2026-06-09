@@ -1,0 +1,260 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Tipografía -->
+    <Style Selector="TextBlock.Titulo">
+        <Setter Property="FontSize" Value="22"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextTitulo}"/>
+        <Setter Property="Margin" Value="0,0,0,2"/>
+    </Style>
+
+    <Style Selector="TextBlock.Subtitulo">
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextSubtitulo}"/>
+    </Style>
+
+    <Style Selector="TextBlock.Etiqueta">
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextEtiqueta}"/>
+        <Setter Property="Margin" Value="0,0,0,3"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+
+    <!-- Botón selector dropdown (para multi-select con búsqueda) -->
+    <Style Selector="Button.SelectorDropdown">
+        <Setter Property="Height" Value="34"/>
+        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="Padding" Value="10,0,8,0"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="Background" Value="{DynamicResource FondoCampo}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource BordeCampo}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextSubtitulo}"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Name="B" Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="4" Padding="{TemplateBinding Padding}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="20"/>
+                        </Grid.ColumnDefinitions>
+                        <ContentPresenter Grid.Column="0" Content="{TemplateBinding Content}"
+                                          VerticalAlignment="Center"
+                                          Foreground="{TemplateBinding Foreground}"/>
+                        <Path Grid.Column="1" Width="10" Height="6" Stretch="Uniform"
+                              VerticalAlignment="Center" HorizontalAlignment="Center"
+                              Fill="Transparent"
+                              Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5"
+                              Data="M1,1 L5,5 L9,1"/>
+                    </Grid>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="Button.SelectorDropdown:pointerover /template/ Border#B">
+        <Setter Property="BorderBrush" Value="{DynamicResource BordeCampoFocus}"/>
+    </Style>
+
+    <!-- Botón limpiar (enlace sutil) -->
+    <Style Selector="Button.BtnLimpiar">
+        <Setter Property="Height" Value="26"/>
+        <Setter Property="Padding" Value="10,0"/>
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource BordeCampo}"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextSubtitulo}"/>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Name="B" Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="5" Padding="{TemplateBinding Padding}">
+                    <ContentPresenter Content="{TemplateBinding Content}"
+                                      Foreground="{TemplateBinding Foreground}"
+                                      VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="Button.BtnLimpiar:pointerover /template/ Border#B">
+        <Setter Property="Opacity" Value="0.7"/>
+    </Style>
+
+    <!-- Chips de selección múltiple -->
+    <Style Selector="ToggleButton.Chip">
+        <Setter Property="Height" Value="26"/>
+        <Setter Property="Padding" Value="10,0"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="Margin" Value="0,0,4,4"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Background" Value="{DynamicResource FondoCampo}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource BordeCampo}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextSubtitulo}"/>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Name="B"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="13"
+                        Padding="{TemplateBinding Padding}">
+                    <ContentPresenter Content="{TemplateBinding Content}"
+                                      Foreground="{TemplateBinding Foreground}"
+                                      VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="ToggleButton.Chip:checked">
+        <Setter Property="Background" Value="#7B8CDE"/>
+        <Setter Property="BorderBrush" Value="#7B8CDE"/>
+        <Setter Property="Foreground" Value="White"/>
+    </Style>
+    <Style Selector="ToggleButton.Chip:pointerover /template/ Border#B">
+        <Setter Property="Opacity" Value="0.85"/>
+    </Style>
+
+    <!-- Encabezados de DataGrid -->
+    <Style Selector="DataGridColumnHeader">
+        <Setter Property="Background" Value="{DynamicResource FondoColHeader}"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextColHeader}"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="Height" Value="36"/>
+    </Style>
+
+    <!-- Contenedores -->
+    <Style Selector="Border.Tarjeta">
+        <Setter Property="Background" Value="{DynamicResource FondoTarjeta}"/>
+        <Setter Property="CornerRadius" Value="8"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="Margin" Value="0,0,0,12"/>
+        <Setter Property="BoxShadow" Value="0 1 8 0 #14000000"/>
+    </Style>
+
+    <Style Selector="Border.TarjetaFormulario">
+        <Setter Property="Background" Value="{DynamicResource FondoTarjeta}"/>
+        <Setter Property="CornerRadius" Value="8"/>
+        <Setter Property="Padding" Value="16"/>
+        <Setter Property="BoxShadow" Value="0 1 8 0 #14000000"/>
+    </Style>
+
+    <!-- Inputs -->
+    <Style Selector="TextBox.CampoTexto">
+        <Setter Property="Height" Value="34"/>
+        <Setter Property="Padding" Value="10,0"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource BordeCampo}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Background" Value="{DynamicResource FondoCampo}"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="TextBox.CampoTexto:focus">
+        <Setter Property="BorderBrush" Value="{DynamicResource BordeCampoFocus}"/>
+        <Setter Property="Background" Value="{DynamicResource FondoCampoFocus}"/>
+    </Style>
+
+    <Style Selector="ComboBox.ComboEstilo">
+        <Setter Property="Height" Value="34"/>
+        <Setter Property="Padding" Value="8,0"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource BordeCampo}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Background" Value="{DynamicResource FondoCampo}"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+    </Style>
+
+    <!-- Botones -->
+    <Style Selector="Button.BtnPrimario">
+        <Setter Property="Height" Value="34"/>
+        <Setter Property="Padding" Value="16,0"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Background" Value="#7B8CDE"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Name="B" Background="{TemplateBinding Background}"
+                        CornerRadius="6" Padding="{TemplateBinding Padding}">
+                    <ContentPresenter Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}"
+                                      VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="Button.BtnPrimario:pointerover /template/ Border#B">
+        <Setter Property="Opacity" Value="0.88"/>
+    </Style>
+    <Style Selector="Button.BtnPrimario:pressed /template/ Border#B">
+        <Setter Property="Opacity" Value="0.75"/>
+    </Style>
+
+    <Style Selector="Button.BtnSecundario">
+        <Setter Property="Height" Value="34"/>
+        <Setter Property="Padding" Value="16,0"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Background" Value="{DynamicResource FondoBtnSecundario}"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextBtnSecundario}"/>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Name="B" Background="{TemplateBinding Background}"
+                        CornerRadius="6" Padding="{TemplateBinding Padding}">
+                    <ContentPresenter Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}"
+                                      VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="Button.BtnSecundario:pointerover /template/ Border#B">
+        <Setter Property="Opacity" Value="0.88"/>
+    </Style>
+    <Style Selector="Button.BtnSecundario:pressed /template/ Border#B">
+        <Setter Property="Opacity" Value="0.75"/>
+    </Style>
+
+    <Style Selector="Button.BtnPeligro">
+        <Setter Property="Height" Value="34"/>
+        <Setter Property="Padding" Value="16,0"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Background" Value="{DynamicResource FondoBtnPeligro}"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextBtnPeligro}"/>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Name="B" Background="{TemplateBinding Background}"
+                        CornerRadius="6" Padding="{TemplateBinding Padding}">
+                    <ContentPresenter Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}"
+                                      VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="Button.BtnPeligro:pointerover /template/ Border#B">
+        <Setter Property="Opacity" Value="0.88"/>
+    </Style>
+    <Style Selector="Button.BtnPeligro:pressed /template/ Border#B">
+        <Setter Property="Opacity" Value="0.75"/>
+    </Style>
+
+</Styles>

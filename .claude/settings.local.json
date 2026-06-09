@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cp /home/lucas/Documents/Lucas/Prototipos/Corzo/CorzoAntiguo/AlmacenCorzo/AlmacenCorzo/Database/ConexionDB.cs '/home/lucas/Documents/Lucas/Prototipos/Corzo/Corzo Nuevo/AlmacenCorzo/Database/ConexionDB.cs')",
+      "Bash(cp /home/lucas/Documents/Lucas/Prototipos/Corzo/CorzoAntiguo/AlmacenCorzo/AlmacenCorzo/Models/Repuesto.cs '/home/lucas/Documents/Lucas/Prototipos/Corzo/Corzo Nuevo/AlmacenCorzo/Models/Repuesto.cs')",
+      "Bash(cp /home/lucas/Documents/Lucas/Prototipos/Corzo/CorzoAntiguo/AlmacenCorzo/AlmacenCorzo/Models/TipoRepuesto.cs '/home/lucas/Documents/Lucas/Prototipos/Corzo/Corzo Nuevo/AlmacenCorzo/Models/TipoRepuesto.cs')",
+      "Bash(cp /home/lucas/Documents/Lucas/Prototipos/Corzo/CorzoAntiguo/AlmacenCorzo/AlmacenCorzo/Models/Marca.cs '/home/lucas/Documents/Lucas/Prototipos/Corzo/Corzo Nuevo/AlmacenCorzo/Models/Marca.cs')",
+      "Bash(cp /home/lucas/Documents/Lucas/Prototipos/Corzo/CorzoAntiguo/AlmacenCorzo/AlmacenCorzo/Models/Modelo.cs '/home/lucas/Documents/Lucas/Prototipos/Corzo/Corzo Nuevo/AlmacenCorzo/Models/Modelo.cs')",
+      "Bash(dotnet build *)",
+      "Read(//home/lucas/.nuget/packages/avalonia/**)",
+      "Bash(dotnet-ildasm)",
+      "Read(//home/lucas/.nuget/packages/avalonia/12.0.4/lib/**)",
+      "Read(//home/lucas/.nuget/packages/avalonia/12.0.4/**)",
+      "Bash(monodis ~/.nuget/packages/avalonia/12.0.4/ref/net10.0/Avalonia.dll)",
+      "Bash(strings ~/.nuget/packages/avalonia.controls.datagrid/12.0.0/lib/net8.0/Avalonia.Controls.DataGrid.dll 2>/dev/null | grep -i \"current\" | head -20 *)",
+      "Read(//home/lucas/.nuget/packages/avalonia.controls.datagrid/12.0.0/lib/net8.0/**)",
+      "Read(//home/lucas/.nuget/packages/msbox.avalonia/3.0.0-rc2/lib/net8.0/**)",
+      "Read(//home/lucas/.nuget/packages/msbox.avalonia/3.0.0-rc2/lib/**)",
+      "Read(//home/lucas/.nuget/packages/msbox.avalonia/3.0.0-rc2/**)",
+      "Bash(grep -E \"^Icon$|Warning$|Question$|Info$|ButtonResult|^Ok$|^Yes$\")"
+    ]
+  }
+}

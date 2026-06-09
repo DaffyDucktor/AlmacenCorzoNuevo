@@ -1,0 +1,123 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="AlmacenCorzo.Views.TipoRepuestoView">
+
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,16">
+            <TextBlock Text="Tipos de Repuesto" Classes="Titulo"/>
+            <TextBlock Text="Gestión de categorías de repuestos" Classes="Subtitulo"/>
+        </StackPanel>
+
+        <Border Grid.Row="1" Classes="Tarjeta">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Barra de fórmula -->
+                <Border Grid.Row="0" Background="{DynamicResource FondoFormulaBar}"
+                        BorderBrush="{DynamicResource BordeFormulaBar}"
+                        BorderThickness="0,0,0,1" CornerRadius="8,8,0,0">
+                    <Grid Height="30">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="130"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Grid.Column="0" BorderBrush="{DynamicResource BordeFormulaBar}" BorderThickness="0,0,1,0">
+                            <TextBlock Name="FormulaBarCampo" Text="—"
+                                       VerticalAlignment="Center" HorizontalAlignment="Center"
+                                       FontSize="12" Foreground="{DynamicResource TextFormulaBar}" FontWeight="SemiBold"/>
+                        </Border>
+                        <TextBlock Grid.Column="1" Text="ƒx" VerticalAlignment="Center"
+                                   Margin="10,0" FontSize="13" Foreground="#7B8CDE"
+                                   FontWeight="Bold" FontStyle="Italic"/>
+                        <TextBox Grid.Column="2" Name="FormulaBarValor"
+                                 BorderThickness="0" VerticalAlignment="Center" FontSize="13"
+                                 Background="Transparent" Padding="6,0"
+                                 Foreground="{DynamicResource TextFormulaBarValor}"
+                                 TextChanged="FormulaBarValor_TextChanged"/>
+                    </Grid>
+                </Border>
+
+                <DataGrid Grid.Row="1" Name="Grid"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          GridLinesVisibility="Horizontal"
+                          HorizontalGridLinesBrush="{DynamicResource LineasDataGrid}"
+                          BorderThickness="0"
+                          Background="{DynamicResource FondoDataGrid}"
+                          RowBackground="{DynamicResource FondoDataGrid}"
+                          FontSize="13"
+                          RowHeight="36"
+                          HeadersVisibility="Column"
+                          SelectionMode="Single"
+                          CanUserResizeColumns="False"
+                          SelectionChanged="Grid_SelectionChanged"
+                          CurrentCellChanged="Grid_CurrentCellChanged">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID"     Binding="{Binding Id}"     Width="0.5*"/>
+                        <DataGridTextColumn Header="Nombre" Binding="{Binding Nombre}" Width="4*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="2" Classes="TarjetaFormulario">
+            <StackPanel Spacing="10">
+                <!-- Indicador de modo + Limpiar -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8">
+                        <Border Name="BadgeNuevo" CornerRadius="5" Padding="10,4"
+                                Background="{DynamicResource BadgeNuevoFondo}">
+                            <TextBlock Text="NUEVO" FontSize="10" FontWeight="Bold"
+                                       Foreground="{DynamicResource BadgeNuevoTexto}"/>
+                        </Border>
+                        <Border Name="BadgeEditando" CornerRadius="5" Padding="10,4" IsVisible="False"
+                                Background="{DynamicResource BadgeEditandoFondo}">
+                            <TextBlock Text="EDITANDO" FontSize="10" FontWeight="Bold"
+                                       Foreground="{DynamicResource BadgeEditandoTexto}"/>
+                        </Border>
+                        <TextBlock Name="TxtModoDetalle"
+                                   Text="Completa los campos para agregar un tipo"
+                                   FontSize="12" Foreground="{DynamicResource TextSubtitulo}"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <Button Grid.Column="1" Content="× Limpiar" Classes="BtnLimpiar"
+                            VerticalAlignment="Center" Click="Limpiar_Click"/>
+                </Grid>
+                <!-- Separador -->
+                <Border Height="1" Background="{DynamicResource BordeFormulaBar}"/>
+                <!-- Campo + Botones -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Nombre" Classes="Etiqueta"/>
+                        <TextBox Name="TxtNombre" Classes="CampoTexto"
+                                 GotFocus="TxtNombre_GotFocus" TextChanged="TxtNombre_TextChanged"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Bottom"
+                                Spacing="6" Margin="12,0,0,0">
+                        <Button Name="BtnNuevo"    Content="Nuevo"    Classes="BtnSecundario" Click="Nuevo_Click"/>
+                        <Button Name="BtnGuardar"  Content="Guardar"  Classes="BtnPrimario"   Click="Guardar_Click"/>
+                        <Button Name="BtnEliminar" Content="Eliminar" Classes="BtnPeligro"    Click="Eliminar_Click" IsVisible="False"/>
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

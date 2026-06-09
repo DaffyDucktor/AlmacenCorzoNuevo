@@ -1,0 +1,76 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="AlmacenCorzo.App"
+             RequestedThemeVariant="Default">
+
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="BadgeNuevoFondo"     Color="#E8EEFF"/>
+                    <SolidColorBrush x:Key="BadgeNuevoTexto"     Color="#3949AB"/>
+                    <SolidColorBrush x:Key="BadgeEditandoFondo"  Color="#FFF3E0"/>
+                    <SolidColorBrush x:Key="BadgeEditandoTexto"  Color="#E65100"/>
+                    <SolidColorBrush x:Key="TextTitulo"          Color="#1A1A2E"/>
+                    <SolidColorBrush x:Key="TextSubtitulo"       Color="#888BA0"/>
+                    <SolidColorBrush x:Key="TextEtiqueta"        Color="#555577"/>
+                    <SolidColorBrush x:Key="FondoContenido"      Color="#F5F6FA"/>
+                    <SolidColorBrush x:Key="FondoTarjeta"        Color="White"/>
+                    <SolidColorBrush x:Key="FondoCampo"          Color="#FAFBFF"/>
+                    <SolidColorBrush x:Key="FondoCampoFocus"     Color="White"/>
+                    <SolidColorBrush x:Key="BordeCampo"          Color="#DDE1E7"/>
+                    <SolidColorBrush x:Key="BordeCampoFocus"     Color="#7B8CDE"/>
+                    <SolidColorBrush x:Key="FondoFormulaBar"     Color="#F5F6FA"/>
+                    <SolidColorBrush x:Key="BordeFormulaBar"     Color="#E8EAF0"/>
+                    <SolidColorBrush x:Key="TextFormulaBar"      Color="#555577"/>
+                    <SolidColorBrush x:Key="TextFormulaBarValor" Color="#1A1A2E"/>
+                    <SolidColorBrush x:Key="FondoDataGrid"       Color="White"/>
+                    <SolidColorBrush x:Key="LineasDataGrid"      Color="#F0F1F5"/>
+                    <SolidColorBrush x:Key="FondoColHeader"      Color="#F5F6FA"/>
+                    <SolidColorBrush x:Key="TextColHeader"       Color="#555577"/>
+                    <SolidColorBrush x:Key="FondoListBox"        Color="White"/>
+                    <SolidColorBrush x:Key="BordeListBox"        Color="#DDE1E7"/>
+                    <SolidColorBrush x:Key="FondoBtnSecundario"  Color="#E8EAF6"/>
+                    <SolidColorBrush x:Key="TextBtnSecundario"   Color="#3949AB"/>
+                    <SolidColorBrush x:Key="FondoBtnPeligro"     Color="#FFEBEE"/>
+                    <SolidColorBrush x:Key="TextBtnPeligro"      Color="#C62828"/>
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="BadgeNuevoFondo"     Color="#1A2847"/>
+                    <SolidColorBrush x:Key="BadgeNuevoTexto"     Color="#7B8CDE"/>
+                    <SolidColorBrush x:Key="BadgeEditandoFondo"  Color="#3D2A0E"/>
+                    <SolidColorBrush x:Key="BadgeEditandoTexto"  Color="#E8943A"/>
+                    <SolidColorBrush x:Key="TextTitulo"          Color="#E8EAFF"/>
+                    <SolidColorBrush x:Key="TextSubtitulo"       Color="#9EA3C0"/>
+                    <SolidColorBrush x:Key="TextEtiqueta"        Color="#A0A4C0"/>
+                    <SolidColorBrush x:Key="FondoContenido"      Color="#15151F"/>
+                    <SolidColorBrush x:Key="FondoTarjeta"        Color="#1E1E2E"/>
+                    <SolidColorBrush x:Key="FondoCampo"          Color="#2D2D3F"/>
+                    <SolidColorBrush x:Key="FondoCampoFocus"     Color="#252535"/>
+                    <SolidColorBrush x:Key="BordeCampo"          Color="#4A4A6A"/>
+                    <SolidColorBrush x:Key="BordeCampoFocus"     Color="#7B8CDE"/>
+                    <SolidColorBrush x:Key="FondoFormulaBar"     Color="#1A1A2E"/>
+                    <SolidColorBrush x:Key="BordeFormulaBar"     Color="#2D2D45"/>
+                    <SolidColorBrush x:Key="TextFormulaBar"      Color="#9EA3C0"/>
+                    <SolidColorBrush x:Key="TextFormulaBarValor" Color="#E8EAFF"/>
+                    <SolidColorBrush x:Key="FondoDataGrid"       Color="#12121C"/>
+                    <SolidColorBrush x:Key="LineasDataGrid"      Color="#2D2D45"/>
+                    <SolidColorBrush x:Key="FondoColHeader"      Color="#252535"/>
+                    <SolidColorBrush x:Key="TextColHeader"       Color="#A0A4C0"/>
+                    <SolidColorBrush x:Key="FondoListBox"        Color="#2D2D3F"/>
+                    <SolidColorBrush x:Key="BordeListBox"        Color="#4A4A6A"/>
+                    <SolidColorBrush x:Key="FondoBtnSecundario"  Color="#2D2D5A"/>
+                    <SolidColorBrush x:Key="TextBtnSecundario"   Color="#9FA8E8"/>
+                    <SolidColorBrush x:Key="FondoBtnPeligro"     Color="#3B1A1A"/>
+                    <SolidColorBrush x:Key="TextBtnPeligro"      Color="#EF9A9A"/>
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+
+    <Application.Styles>
+        <FluentTheme />
+        <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml"/>
+        <StyleInclude Source="avares://AlmacenCorzo/Styles/EstilosComunes.axaml"/>
+    </Application.Styles>
+</Application>

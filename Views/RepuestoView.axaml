@@ -1,0 +1,299 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="AlmacenCorzo.Views.RepuestoView">
+
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Encabezado -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,16">
+            <TextBlock Text="Repuestos" Classes="Titulo"/>
+            <TextBlock Text="Inventario completo de repuestos de autopartes" Classes="Subtitulo"/>
+        </StackPanel>
+
+        <!-- Tabla -->
+        <Border Grid.Row="1" Classes="Tarjeta">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Barra de fórmula -->
+                <Border Grid.Row="0" Background="{DynamicResource FondoFormulaBar}"
+                        BorderBrush="{DynamicResource BordeFormulaBar}"
+                        BorderThickness="0,0,0,1" CornerRadius="8,8,0,0">
+                    <Grid Height="30">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="130"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Grid.Column="0" BorderBrush="{DynamicResource BordeFormulaBar}" BorderThickness="0,0,1,0">
+                            <TextBlock Name="FormulaBarCampo" Text="—"
+                                       VerticalAlignment="Center" HorizontalAlignment="Center"
+                                       FontSize="12" Foreground="{DynamicResource TextFormulaBar}" FontWeight="SemiBold"/>
+                        </Border>
+                        <TextBlock Grid.Column="1" Text="ƒx" VerticalAlignment="Center"
+                                   Margin="10,0" FontSize="13" Foreground="#7B8CDE"
+                                   FontWeight="Bold" FontStyle="Italic"/>
+                        <TextBox Grid.Column="2" Name="FormulaBarValor"
+                                 BorderThickness="0" VerticalAlignment="Center" FontSize="13"
+                                 Background="Transparent" Padding="6,0"
+                                 Foreground="{DynamicResource TextFormulaBarValor}"
+                                 TextChanged="FormulaBarValor_TextChanged"/>
+                    </Grid>
+                </Border>
+
+                <DataGrid Grid.Row="1" Name="Grid"
+                          AutoGenerateColumns="False" IsReadOnly="True"
+                          GridLinesVisibility="Horizontal"
+                          HorizontalGridLinesBrush="{DynamicResource LineasDataGrid}"
+                          BorderThickness="0"
+                          Background="{DynamicResource FondoDataGrid}"
+                          RowBackground="{DynamicResource FondoDataGrid}"
+                          FontSize="13" RowHeight="36"
+                          HeadersVisibility="Column" SelectionMode="Single"
+                          CanUserResizeColumns="False"
+                          SelectionChanged="Grid_SelectionChanged"
+                          CurrentCellChanged="Grid_CurrentCellChanged">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID"           Binding="{Binding Id}"            Width="0.5*"/>
+                        <DataGridTextColumn Header="Cód. Distro"  Binding="{Binding CodigoDistro}"  Width="1.5*"/>
+                        <DataGridTextColumn Header="Cód. Interno" Binding="{Binding CodigoInterno}" Width="1.5*"/>
+                        <DataGridTextColumn Header="Tipo"         Binding="{Binding NombreTipo}"    Width="1.5*"/>
+                        <DataGridTextColumn Header="Año"          Binding="{Binding Year}"          Width="0.8*"/>
+                        <DataGridTextColumn Header="Medida"       Binding="{Binding MedidaDisplay}"  Width="1*"/>
+                        <DataGridTextColumn Header="Cantidad"     Binding="{Binding Cantidad}"      Width="1*"/>
+                        <DataGridTextColumn Header="Precio"       Binding="{Binding Precio}"        Width="1*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+
+        <!-- Formulario -->
+        <Border Grid.Row="2" Classes="TarjetaFormulario">
+            <StackPanel Spacing="10">
+
+                <!-- Indicador de modo + Limpiar -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8">
+                        <Border Name="BadgeNuevo" CornerRadius="5" Padding="10,4"
+                                Background="{DynamicResource BadgeNuevoFondo}">
+                            <TextBlock Text="NUEVO" FontSize="10" FontWeight="Bold"
+                                       Foreground="{DynamicResource BadgeNuevoTexto}"/>
+                        </Border>
+                        <Border Name="BadgeEditando" CornerRadius="5" Padding="10,4" IsVisible="False"
+                                Background="{DynamicResource BadgeEditandoFondo}">
+                            <TextBlock Text="EDITANDO" FontSize="10" FontWeight="Bold"
+                                       Foreground="{DynamicResource BadgeEditandoTexto}"/>
+                        </Border>
+                        <TextBlock Name="TxtModoDetalle"
+                                   Text="Completa los campos para agregar un repuesto"
+                                   FontSize="12" Foreground="{DynamicResource TextSubtitulo}"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <Button Grid.Column="1" Content="× Limpiar" Classes="BtnLimpiar"
+                            VerticalAlignment="Center" Click="Limpiar_Click"/>
+                </Grid>
+
+                <!-- Separador -->
+                <Border Height="1" Background="{DynamicResource BordeFormulaBar}"/>
+
+                <!-- Fila 1: datos principales -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                        <TextBlock Text="Cód. Distro" Classes="Etiqueta"/>
+                        <TextBox Name="TxtCodDistro" Classes="CampoTexto"
+                                 GotFocus="TxtCodDistro_GotFocus" TextChanged="TxtCodDistro_TextChanged"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Margin="0,0,8,0">
+                        <TextBlock Text="Cód. Interno" Classes="Etiqueta"/>
+                        <TextBox Name="TxtCodInterno" Classes="CampoTexto"
+                                 GotFocus="TxtCodInterno_GotFocus" TextChanged="TxtCodInterno_TextChanged"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" Margin="0,0,8,0">
+                        <TextBlock Text="Tipo de Repuesto" Classes="Etiqueta"/>
+                        <Button Name="BtnTipo" Classes="SelectorDropdown" Click="BtnTipo_Click">
+                            <TextBlock Name="TxtResumenTipo" Text="Sin selección" FontSize="12"/>
+                        </Button>
+                        <Popup Name="PopupTipo" Placement="Bottom" IsLightDismissEnabled="True"
+                               Closed="PopupTipo_Closed">
+                            <Border Background="{DynamicResource FondoTarjeta}"
+                                    BorderBrush="{DynamicResource BordeCampo}"
+                                    BorderThickness="1" CornerRadius="6" Padding="8"
+                                    MinWidth="220" MaxWidth="340"
+                                    BoxShadow="0 4 16 0 #30000000">
+                                <StackPanel Spacing="6">
+                                    <TextBox Name="TxtBuscarTipo" PlaceholderText="Buscar tipo..."
+                                             Classes="CampoTexto" TextChanged="BuscarTipo_TextChanged"/>
+                                    <ListBox Name="ListTipo" MaxHeight="200"
+                                             Background="Transparent" BorderThickness="0"
+                                             SelectionMode="Single"
+                                             SelectionChanged="ListTipo_SelectionChanged">
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding Nombre}" FontSize="12" Padding="2,1"/>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+                                </StackPanel>
+                            </Border>
+                        </Popup>
+                    </StackPanel>
+                    <StackPanel Grid.Column="3" Margin="0,0,8,0">
+                        <TextBlock Text="Año" Classes="Etiqueta"/>
+                        <TextBox Name="TxtYear" Classes="CampoTexto"
+                                 GotFocus="TxtYear_GotFocus" TextChanged="TxtYear_TextChanged"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="4">
+                        <TextBlock Text="Medida" Classes="Etiqueta"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="66"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox Grid.Column="0" Name="TxtMedida" Classes="CampoTexto"
+                                     Margin="0,0,4,0"
+                                     GotFocus="TxtMedida_GotFocus" TextChanged="TxtMedida_TextChanged"/>
+                            <ComboBox Grid.Column="1" Name="CmbUnidad" Classes="ComboEstilo">
+                                <ComboBoxItem Content="cm"/>
+                                <ComboBoxItem Content="mm"/>
+                                <ComboBoxItem Content="m"/>
+                                <ComboBoxItem Content="pulg"/>
+                                <ComboBoxItem Content="ml"/>
+                                <ComboBoxItem Content="L"/>
+                                <ComboBoxItem Content="kg"/>
+                                <ComboBoxItem Content="g"/>
+                            </ComboBox>
+                        </Grid>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Fila 2: cantidad, precio, marca + selectores -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                        <TextBlock Text="Cantidad" Classes="Etiqueta"/>
+                        <TextBox Name="TxtCantidad" Classes="CampoTexto"
+                                 GotFocus="TxtCantidad_GotFocus" TextChanged="TxtCantidad_TextChanged"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Margin="0,0,8,0">
+                        <TextBlock Text="Precio" Classes="Etiqueta"/>
+                        <TextBox Name="TxtPrecio" Classes="CampoTexto"
+                                 GotFocus="TxtPrecio_GotFocus" TextChanged="TxtPrecio_TextChanged"/>
+                    </StackPanel>
+
+                    <!-- Marca (selección única con búsqueda) -->
+                    <StackPanel Grid.Column="2" Margin="0,0,8,0">
+                        <TextBlock Text="Marca" Classes="Etiqueta"/>
+                        <Button Name="BtnMarca" Classes="SelectorDropdown" Click="BtnMarca_Click">
+                            <TextBlock Name="TxtResumenMarca" Text="Sin selección" FontSize="12"/>
+                        </Button>
+                        <Popup Name="PopupMarca" Placement="Bottom" IsLightDismissEnabled="True"
+                               Closed="PopupMarca_Closed">
+                            <Border Background="{DynamicResource FondoTarjeta}"
+                                    BorderBrush="{DynamicResource BordeCampo}"
+                                    BorderThickness="1" CornerRadius="6" Padding="8"
+                                    MinWidth="220" MaxWidth="340"
+                                    BoxShadow="0 4 16 0 #30000000">
+                                <StackPanel Spacing="6">
+                                    <TextBox Name="TxtBuscarMarca" PlaceholderText="Buscar marca..."
+                                             Classes="CampoTexto" TextChanged="BuscarMarca_TextChanged"/>
+                                    <ListBox Name="ListMarca" MaxHeight="200"
+                                             Background="Transparent" BorderThickness="0"
+                                             SelectionMode="Single"
+                                             SelectionChanged="ListMarca_SelectionChanged">
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding Nombre}" FontSize="12" Padding="2,1"/>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+                                </StackPanel>
+                            </Border>
+                        </Popup>
+                    </StackPanel>
+
+                    <!-- Modelos (multi-select con búsqueda) -->
+                    <StackPanel Grid.Column="3" Margin="0,0,8,0">
+                        <TextBlock Text="Modelos" Classes="Etiqueta"/>
+                        <Button Name="BtnModelos" Classes="SelectorDropdown" Click="BtnModelos_Click">
+                            <TextBlock Name="TxtResumenModelos" Text="Sin selección" FontSize="12"/>
+                        </Button>
+                        <Popup Name="PopupModelos" Placement="Bottom" IsLightDismissEnabled="True"
+                               Closed="PopupModelos_Closed">
+                            <Border Background="{DynamicResource FondoTarjeta}"
+                                    BorderBrush="{DynamicResource BordeCampo}"
+                                    BorderThickness="1" CornerRadius="6" Padding="8"
+                                    MinWidth="220" MaxWidth="340"
+                                    BoxShadow="0 4 16 0 #30000000">
+                                <StackPanel Spacing="6">
+                                    <TextBox Name="TxtBuscarModelos" PlaceholderText="Buscar modelo..."
+                                             Classes="CampoTexto" TextChanged="BuscarModelos_TextChanged"/>
+                                    <ScrollViewer MaxHeight="200">
+                                        <StackPanel Name="PanelCheckModelos" Spacing="2" Margin="0,2"/>
+                                    </ScrollViewer>
+                                </StackPanel>
+                            </Border>
+                        </Popup>
+                    </StackPanel>
+
+                    <!-- Motores (multi-select con búsqueda) -->
+                    <StackPanel Grid.Column="4">
+                        <TextBlock Text="Motores" Classes="Etiqueta"/>
+                        <Button Name="BtnMotores" Classes="SelectorDropdown" Click="BtnMotores_Click">
+                            <TextBlock Name="TxtResumenMotores" Text="Sin selección" FontSize="12"/>
+                        </Button>
+                        <Popup Name="PopupMotores" Placement="Bottom" IsLightDismissEnabled="True"
+                               Closed="PopupMotores_Closed">
+                            <Border Background="{DynamicResource FondoTarjeta}"
+                                    BorderBrush="{DynamicResource BordeCampo}"
+                                    BorderThickness="1" CornerRadius="6" Padding="8"
+                                    MinWidth="220" MaxWidth="340"
+                                    BoxShadow="0 4 16 0 #30000000">
+                                <StackPanel Spacing="6">
+                                    <TextBox Name="TxtBuscarMotores" PlaceholderText="Buscar motor..."
+                                             Classes="CampoTexto" TextChanged="BuscarMotores_TextChanged"/>
+                                    <ScrollViewer MaxHeight="200">
+                                        <StackPanel Name="PanelCheckMotores" Spacing="2" Margin="0,2"/>
+                                    </ScrollViewer>
+                                </StackPanel>
+                            </Border>
+                        </Popup>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Botones -->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="6">
+                    <Button Name="BtnNuevo"    Content="Nuevo"    Classes="BtnSecundario" Click="Nuevo_Click"/>
+                    <Button Name="BtnGuardar"  Content="Guardar"  Classes="BtnPrimario"   Click="Guardar_Click"/>
+                    <Button Name="BtnEliminar" Content="Eliminar" Classes="BtnPeligro"    Click="Eliminar_Click" IsVisible="False"/>
+                </StackPanel>
+
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>
