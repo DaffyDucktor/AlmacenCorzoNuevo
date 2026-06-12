@@ -1,5 +1,7 @@
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using Avalonia.Styling;
 using AlmacenCorzo.Views;
 
 namespace AlmacenCorzo
@@ -7,12 +9,29 @@ namespace AlmacenCorzo
     public partial class MainWindow : Window
     {
         private Button[] _navButtons = [];
+        private bool _modoOscuro;
 
         public MainWindow()
         {
             InitializeComponent();
             _navButtons = [BtnRepuesto, BtnTipoRepuesto, BtnMarca, BtnModelo, BtnMotor];
             ContenidoPrincipal.Content = new RepuestoView();
+
+            _modoOscuro = Application.Current?.ActualThemeVariant == ThemeVariant.Dark;
+            ActualizarBotonTema();
+        }
+
+        private void ActualizarBotonTema()
+        {
+            IcoTema.Text = _modoOscuro ? "🌙" : "☀";
+            LblTema.Text = _modoOscuro ? "Modo oscuro" : "Modo claro";
+        }
+
+        private void BtnTema_Click(object? sender, RoutedEventArgs e)
+        {
+            _modoOscuro = !_modoOscuro;
+            Application.Current!.RequestedThemeVariant = _modoOscuro ? ThemeVariant.Dark : ThemeVariant.Light;
+            ActualizarBotonTema();
         }
 
         private void Navegar_Click(object? sender, RoutedEventArgs e)

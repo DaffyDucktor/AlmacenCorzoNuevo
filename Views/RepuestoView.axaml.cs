@@ -3,9 +3,7 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using AlmacenCorzo.Models;
 using AlmacenCorzo.Repositories;
-using MsBox.Avalonia;
-using MessageBox.Avalonia.Enums;
-using MsBox.Avalonia.Enums;
+using AlmacenCorzo.Helpers;
 
 namespace AlmacenCorzo.Views
 {
@@ -33,9 +31,14 @@ namespace AlmacenCorzo.Views
         private int  _idSeleccionado     = 0;
         private bool _actualizandoFormula = false;
 
+        private List<RepuestoRow> _todos  = [];
+        private string            _filtro = string.Empty;
+        private int               _pagina = 0;
+        private const int         TamanoPagina = 20;
+
         private record RepuestoRow(int Id, string CodigoDistro, string CodigoInterno,
             string NombreTipo, string? Year, string Medida, string UnidadMedida,
-            string Cantidad, string Precio, int IdTipoRepuesto)
+            string Cantidad, string Precio, int IdTipoRepuesto, string Variacion)
         {
             public string MedidaDisplay => string.IsNullOrWhiteSpace(Medida)
                 ? string.Empty
@@ -49,7 +52,7 @@ namespace AlmacenCorzo.Views
             PopupMarca.PlacementTarget   = BtnMarca;
             PopupModelos.PlacementTarget = BtnModelos;
             PopupMotores.PlacementTarget = BtnMotores;
-            CmbUnidad.SelectedIndex = 0;
+            CmbUnidad.SelectedItem = CmbUnidad.Items.OfType<ComboBoxItem>().FirstOrDefault(i => i.Content?.ToString() == "cm");
             _ = InicializarAsync();
         }
 
@@ -76,11 +79,51 @@ namespace AlmacenCorzo.Views
             tipos ??= _tipos.Count > 0 ? _tipos : await _repoTipo.ObtenerTodosAsync();
             var tipoMap   = tipos.ToDictionary(t => t.Id, t => t.Nombre);
             var repuestos = await _repoRepuesto.ObtenerTodosAsync();
-            Grid.ItemsSource = repuestos.Select(r => new RepuestoRow(
+            _todos = repuestos.Select(r => new RepuestoRow(
                 r.Id, r.CodigoDistro, r.CodigoInterno,
                 tipoMap.TryGetValue(r.IdTipoRepuesto, out var n) ? n : r.IdTipoRepuesto.ToString(),
-                r.Year, r.Medida, r.UnidadMedida, r.Cantidad, r.Precio, r.IdTipoRepuesto
+                r.Year, r.Medida, r.UnidadMedida, r.Cantidad, r.Precio, r.IdTipoRepuesto, r.Variacion
             )).ToList();
+            AplicarFiltroYPagina();
+        }
+
+        private void AplicarFiltroYPagina()
+        {
+            var filtrado = string.IsNullOrWhiteSpace(_filtro)
+                ? _todos
+                : _todos.Where(r =>
+                    r.Id.ToString().Contains(_filtro, StringComparison.OrdinalIgnoreCase) ||
+                    r.CodigoDistro.Contains(_filtro, StringComparison.OrdinalIgnoreCase) ||
+                    r.CodigoInterno.Contains(_filtro, StringComparison.OrdinalIgnoreCase) ||
+                    r.NombreTipo.Contains(_filtro, StringComparison.OrdinalIgnoreCase) ||
+                    (r.Year ?? string.Empty).Contains(_filtro, StringComparison.OrdinalIgnoreCase) ||
+                    r.MedidaDisplay.Contains(_filtro, StringComparison.OrdinalIgnoreCase) ||
+                    r.Cantidad.Contains(_filtro, StringComparison.OrdinalIgnoreCase) ||
+                    r.Precio.Contains(_filtro, StringComparison.OrdinalIgnoreCase) ||
+                    r.Variacion.Contains(_filtro, StringComparison.OrdinalIgnoreCase)
+                  ).ToList();
+            var total     = filtrado.Count;
+            var totalPags = Math.Max(1, (int)Math.Ceiling(total / (double)TamanoPagina));
+            _pagina = Math.Clamp(_pagina, 0, totalPags - 1);
+            Grid.ItemsSource = filtrado.Skip(_pagina * TamanoPagina).Take(TamanoPagina).ToList();
+            TxtPagina.Text = $"Pág. {_pagina + 1}/{totalPags}  ({total} registros)";
+            BtnAnterior.IsEnabled  = _pagina > 0;
+            BtnSiguiente.IsEnabled = _pagina < totalPags - 1;
+        }
+
+        private void Anterior_Click(object? sender, RoutedEventArgs e) { _pagina--; AplicarFiltroYPagina(); }
+        private void Siguiente_Click(object? sender, RoutedEventArgs e) { _pagina++; AplicarFiltroYPagina(); }
+
+        private void TxtBuscarGlobal_TextChanged(object? sender, TextChangedEventArgs e)
+        {
+            _filtro = TxtBuscarGlobal.Text ?? string.Empty;
+            _pagina = 0;
+            AplicarFiltroYPagina();
+        }
+
+        private void LimpiarBusqueda_Click(object? sender, RoutedEventArgs e)
+        {
+            TxtBuscarGlobal.Text = string.Empty;
         }
 
         // ── Popups de selección única (ListBox) ──────────────────────────────
@@ -284,7 +327,7 @@ namespace AlmacenCorzo.Views
                 _actualizandoFormula = false;
                 return;
             }
-            FormulaBarCampo.Text = column.Header?.ToString() ?? "—";
+            FormulaBarCampo.Text = column.Header?.ToString() ?? "Buscar";
             string value = string.Empty;
             if (column.Binding is Avalonia.Data.Binding binding)
             {
@@ -312,8 +355,10 @@ namespace AlmacenCorzo.Views
                 case nameof(RepuestoRow.Year):
                 case "Año":          TxtYear.Text       = FormulaBarValor.Text; break;
                 case nameof(RepuestoRow.Medida):   TxtMedida.Text   = FormulaBarValor.Text; break;
-                case nameof(RepuestoRow.Cantidad): TxtCantidad.Text = FormulaBarValor.Text; break;
-                case nameof(RepuestoRow.Precio):   TxtPrecio.Text   = FormulaBarValor.Text; break;
+                case nameof(RepuestoRow.Cantidad):  TxtCantidad.Text  = FormulaBarValor.Text; break;
+                case nameof(RepuestoRow.Precio):    TxtPrecio.Text    = FormulaBarValor.Text; break;
+                case nameof(RepuestoRow.Variacion):
+                case "Variación":                   TxtVariacion.Text = FormulaBarValor.Text; break;
             }
             _actualizandoFormula = false;
         }
@@ -332,6 +377,7 @@ namespace AlmacenCorzo.Views
         private void TxtMedida_GotFocus(object? sender, RoutedEventArgs e)     => ActualizarFormulaDesde("Medida",       TxtMedida.Text     ?? string.Empty);
         private void TxtCantidad_GotFocus(object? sender, RoutedEventArgs e)   => ActualizarFormulaDesde("Cantidad",     TxtCantidad.Text   ?? string.Empty);
         private void TxtPrecio_GotFocus(object? sender, RoutedEventArgs e)     => ActualizarFormulaDesde("Precio",       TxtPrecio.Text     ?? string.Empty);
+        private void TxtVariacion_GotFocus(object? sender, RoutedEventArgs e)  => ActualizarFormulaDesde("Variación",    TxtVariacion.Text  ?? string.Empty);
 
         private void SincronizarCampoAFormula(TextBox campo, string label)
         {
@@ -345,6 +391,7 @@ namespace AlmacenCorzo.Views
         private void TxtMedida_TextChanged(object? sender, TextChangedEventArgs e)     => SincronizarCampoAFormula(TxtMedida,     "Medida");
         private void TxtCantidad_TextChanged(object? sender, TextChangedEventArgs e)   => SincronizarCampoAFormula(TxtCantidad,   "Cantidad");
         private void TxtPrecio_TextChanged(object? sender, TextChangedEventArgs e)     => SincronizarCampoAFormula(TxtPrecio,     "Precio");
+        private void TxtVariacion_TextChanged(object? sender, TextChangedEventArgs e)  => SincronizarCampoAFormula(TxtVariacion,  "Variación");
 
         // ── Selección en tabla ───────────────────────────────────────────────
 
@@ -362,9 +409,10 @@ namespace AlmacenCorzo.Views
                 CmbUnidad.SelectedItem = CmbUnidad.Items
                     .OfType<ComboBoxItem>()
                     .FirstOrDefault(i => i.Content?.ToString() == row.UnidadMedida)
-                    ?? CmbUnidad.Items.OfType<ComboBoxItem>().First();
+                    ?? CmbUnidad.Items.OfType<ComboBoxItem>().First(i => i.IsEnabled != false);
                 TxtCantidad.Text   = row.Cantidad;
                 TxtPrecio.Text     = row.Precio;
+                TxtVariacion.Text  = row.Variacion;
 
                 SetTipoSeleccionado(_tipos.FirstOrDefault(t => t.Id == row.IdTipoRepuesto));
 
@@ -381,9 +429,7 @@ namespace AlmacenCorzo.Views
             }
             catch (Exception ex)
             {
-                await MessageBoxManager
-                    .GetMessageBoxStandard("Error", $"Operación fallida: {ex.Message}", ButtonEnum.Ok, Icon.Error)
-                    .ShowAsync();
+                await Dialogo.Aviso(this, "Error", $"Operación fallida: {ex.Message}");
             }
         }
 
@@ -398,7 +444,8 @@ namespace AlmacenCorzo.Views
             TxtMedida.Text     = string.Empty;
             TxtCantidad.Text   = string.Empty;
             TxtPrecio.Text     = string.Empty;
-            CmbUnidad.SelectedIndex = 0;
+            TxtVariacion.Text  = string.Empty;
+            CmbUnidad.SelectedItem = CmbUnidad.Items.OfType<ComboBoxItem>().FirstOrDefault(i => i.Content?.ToString() == "cm");
             SetTipoSeleccionado(null);
             SetMarcaSeleccionada(null);
             SetModelosSeleccionados([]);
@@ -409,7 +456,9 @@ namespace AlmacenCorzo.Views
             TxtBuscarMotores.Text = string.Empty;
             Grid.SelectedItem     = null;
             FormulaBarCampo.Text  = "—";
+            _actualizandoFormula  = true;
             FormulaBarValor.Text  = string.Empty;
+            _actualizandoFormula  = false;
             SetModoNuevo();
         }
 
@@ -431,17 +480,13 @@ namespace AlmacenCorzo.Views
                     string.IsNullOrWhiteSpace(TxtCantidad.Text) ||
                     string.IsNullOrWhiteSpace(TxtPrecio.Text))
                 {
-                    await MessageBoxManager
-                        .GetMessageBoxStandard("Validación", "Completa todos los campos obligatorios.", ButtonEnum.Ok, Icon.Warning)
-                        .ShowAsync();
+                    await Dialogo.Aviso(this, "Validación", "Completa todos los campos obligatorios.");
                     return;
                 }
 
                 if (!int.TryParse(TxtCantidad.Text, out _))
                 {
-                    await MessageBoxManager
-                        .GetMessageBoxStandard("Validación", "La cantidad debe ser un número entero.", ButtonEnum.Ok, Icon.Warning)
-                        .ShowAsync();
+                    await Dialogo.Aviso(this, "Validación", "La cantidad debe ser un número entero.");
                     return;
                 }
 
@@ -449,9 +494,7 @@ namespace AlmacenCorzo.Views
                         System.Globalization.NumberStyles.Any,
                         System.Globalization.CultureInfo.InvariantCulture, out _))
                 {
-                    await MessageBoxManager
-                        .GetMessageBoxStandard("Validación", "El precio debe ser un número válido (ej: 19.99).", ButtonEnum.Ok, Icon.Warning)
-                        .ShowAsync();
+                    await Dialogo.Aviso(this, "Validación", "El precio debe ser un número válido (ej: 19.99).");
                     return;
                 }
 
@@ -466,6 +509,7 @@ namespace AlmacenCorzo.Views
                     UnidadMedida   = (CmbUnidad.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? "cm",
                     Cantidad       = TxtCantidad.Text!.Trim(),
                     Precio         = TxtPrecio.Text!.Trim(),
+                    Variacion      = TxtVariacion.Text?.Trim() ?? string.Empty,
                 };
 
                 int idRepuesto;
@@ -496,9 +540,7 @@ namespace AlmacenCorzo.Views
             }
             catch (Exception ex)
             {
-                await MessageBoxManager
-                    .GetMessageBoxStandard("Error", $"No se pudo guardar: {ex.Message}", ButtonEnum.Ok, Icon.Error)
-                    .ShowAsync();
+                await Dialogo.Aviso(this, "Error", $"No se pudo guardar: {ex.Message}");
             }
         }
 
@@ -508,16 +550,11 @@ namespace AlmacenCorzo.Views
             {
                 if (_idSeleccionado == 0)
                 {
-                    await MessageBoxManager
-                        .GetMessageBoxStandard("Aviso", "Selecciona un repuesto para eliminar.", ButtonEnum.Ok, Icon.Info)
-                        .ShowAsync();
+                    await Dialogo.Aviso(this, "Aviso", "Selecciona un repuesto para eliminar.");
                     return;
                 }
 
-                var result = await MessageBoxManager
-                    .GetMessageBoxStandard("Confirmar", "¿Eliminar este repuesto y todas sus relaciones?", ButtonEnum.YesNo, Icon.Question)
-                    .ShowAsync();
-                if (result != ButtonResult.Yes) return;
+                if (!await Dialogo.Confirmar(this, "Confirmar", "¿Eliminar este repuesto y todas sus relaciones?")) return;
 
                 await _repoRM.EliminarPorRepuestoAsync(_idSeleccionado);
                 await _repoRMo.EliminarPorRepuestoAsync(_idSeleccionado);
@@ -529,9 +566,7 @@ namespace AlmacenCorzo.Views
             }
             catch (Exception ex)
             {
-                await MessageBoxManager
-                    .GetMessageBoxStandard("Error", $"No se pudo eliminar: {ex.Message}", ButtonEnum.Ok, Icon.Error)
-                    .ShowAsync();
+                await Dialogo.Aviso(this, "Error", $"No se pudo eliminar: {ex.Message}");
             }
         }
     }

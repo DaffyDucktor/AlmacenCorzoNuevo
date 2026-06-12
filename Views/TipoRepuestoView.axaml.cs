@@ -1,18 +1,21 @@
+using System.Linq;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using AlmacenCorzo.Models;
 using AlmacenCorzo.Repositories;
-using MsBox.Avalonia;
-using MessageBox.Avalonia.Enums;
-using MsBox.Avalonia.Enums;
+using AlmacenCorzo.Helpers;
 
 namespace AlmacenCorzo.Views
 {
     public partial class TipoRepuestoView : UserControl
     {
         private readonly TipoRepuestoRepository _repo = new();
-        private int _idSeleccionado = 0;
-        private bool _actualizandoFormula = false;
+        private int                _idSeleccionado   = 0;
+        private bool               _actualizandoFormula = false;
+        private List<TipoRepuesto> _todos  = [];
+        private string             _filtro = string.Empty;
+        private int                _pagina = 0;
+        private const int          TamanoPagina = 20;
 
         public TipoRepuestoView()
         {
@@ -23,7 +26,40 @@ namespace AlmacenCorzo.Views
 
         private async Task CargarAsync()
         {
-            Grid.ItemsSource = await _repo.ObtenerTodosAsync();
+            _todos = await _repo.ObtenerTodosAsync();
+            AplicarFiltroYPagina();
+        }
+
+        private void AplicarFiltroYPagina()
+        {
+            var filtrado = string.IsNullOrWhiteSpace(_filtro)
+                ? _todos
+                : _todos.Where(t =>
+                    t.Id.ToString().Contains(_filtro, StringComparison.OrdinalIgnoreCase) ||
+                    t.Nombre.Contains(_filtro, StringComparison.OrdinalIgnoreCase)
+                  ).ToList();
+            var total     = filtrado.Count;
+            var totalPags = Math.Max(1, (int)Math.Ceiling(total / (double)TamanoPagina));
+            _pagina = Math.Clamp(_pagina, 0, totalPags - 1);
+            Grid.ItemsSource = filtrado.Skip(_pagina * TamanoPagina).Take(TamanoPagina).ToList();
+            TxtPagina.Text = $"Pág. {_pagina + 1}/{totalPags}  ({total} registros)";
+            BtnAnterior.IsEnabled  = _pagina > 0;
+            BtnSiguiente.IsEnabled = _pagina < totalPags - 1;
+        }
+
+        private void Anterior_Click(object? sender, RoutedEventArgs e) { _pagina--; AplicarFiltroYPagina(); }
+        private void Siguiente_Click(object? sender, RoutedEventArgs e) { _pagina++; AplicarFiltroYPagina(); }
+
+        private void TxtBuscarGlobal_TextChanged(object? sender, TextChangedEventArgs e)
+        {
+            _filtro = TxtBuscarGlobal.Text ?? string.Empty;
+            _pagina = 0;
+            AplicarFiltroYPagina();
+        }
+
+        private void LimpiarBusqueda_Click(object? sender, RoutedEventArgs e)
+        {
+            TxtBuscarGlobal.Text = string.Empty;
         }
 
         private void SetModoNuevo()
@@ -79,7 +115,7 @@ namespace AlmacenCorzo.Views
         private void FormulaBarValor_TextChanged(object? sender, TextChangedEventArgs e)
         {
             if (_actualizandoFormula) return;
-            var column = Grid.CurrentColumn as DataGridBoundColumn;
+            var column   = Grid.CurrentColumn as DataGridBoundColumn;
             var propName = (column?.Binding as Avalonia.Data.Binding)?.Path;
             if (propName == nameof(TipoRepuesto.Nombre) || FormulaBarCampo.Text == "Nombre")
             {
@@ -107,11 +143,13 @@ namespace AlmacenCorzo.Views
 
         private void Limpiar_Click(object? sender, RoutedEventArgs e)
         {
-            _idSeleccionado      = 0;
-            TxtNombre.Text       = string.Empty;
-            Grid.SelectedItem    = null;
+            _idSeleccionado   = 0;
+            TxtNombre.Text    = string.Empty;
+            Grid.SelectedItem = null;
             FormulaBarCampo.Text = "—";
+            _actualizandoFormula = true;
             FormulaBarValor.Text = string.Empty;
+            _actualizandoFormula = false;
             SetModoNuevo();
         }
 
@@ -127,26 +165,19 @@ namespace AlmacenCorzo.Views
             {
                 if (string.IsNullOrWhiteSpace(TxtNombre.Text))
                 {
-                    await MessageBoxManager
-                        .GetMessageBoxStandard("Validación", "El nombre es obligatorio.", ButtonEnum.Ok, Icon.Warning)
-                        .ShowAsync();
+                    await Dialogo.Aviso(this, "Validación", "El nombre es obligatorio.");
                     return;
                 }
-
                 if (_idSeleccionado == 0)
                     await _repo.InsertarAsync(new TipoRepuesto { Nombre = TxtNombre.Text.Trim() });
                 else
                     await _repo.ActualizarAsync(new TipoRepuesto { Id = _idSeleccionado, Nombre = TxtNombre.Text.Trim() });
-
                 Nuevo_Click(sender, e);
                 await CargarAsync();
             }
             catch (Exception ex)
             {
-                await MsBox.Avalonia.MessageBoxManager
-                    .GetMessageBoxStandard("Error", $"No se pudo guardar: {ex.Message}",
-                        MessageBox.Avalonia.Enums.ButtonEnum.Ok, MsBox.Avalonia.Enums.Icon.Error)
-                    .ShowAsync();
+                await Dialogo.Aviso(this, "Error", $"No se pudo guardar: {ex.Message}");
             }
         }
 
@@ -154,29 +185,20 @@ namespace AlmacenCorzo.Views
         {
             try
             {
-                if (_idSeleccionado == 0)
+                if (_idSeleccionado == 0) { await Dialogo.Aviso(this, "Aviso", "Selecciona un tipo para eliminar."); return; }
+                if (await _repo.TieneRepuestosAsync(_idSeleccionado))
                 {
-                    await MessageBoxManager
-                        .GetMessageBoxStandard("Aviso", "Selecciona un tipo para eliminar.", ButtonEnum.Ok, Icon.Info)
-                        .ShowAsync();
+                    await Dialogo.Aviso(this, "No permitido", "Este tipo tiene repuestos asociados. Reasígnalos antes de eliminar.");
                     return;
                 }
-
-                var result = await MessageBoxManager
-                    .GetMessageBoxStandard("Confirmar", "¿Eliminar este tipo de repuesto?", ButtonEnum.YesNo, Icon.Question)
-                    .ShowAsync();
-                if (result != ButtonResult.Yes) return;
-
+                if (!await Dialogo.Confirmar(this, "Confirmar", "¿Eliminar este tipo de repuesto?")) return;
                 await _repo.EliminarAsync(_idSeleccionado);
                 Nuevo_Click(sender, e);
                 await CargarAsync();
             }
             catch (Exception ex)
             {
-                await MsBox.Avalonia.MessageBoxManager
-                    .GetMessageBoxStandard("Error", $"No se pudo eliminar: {ex.Message}",
-                        MessageBox.Avalonia.Enums.ButtonEnum.Ok, MsBox.Avalonia.Enums.Icon.Error)
-                    .ShowAsync();
+                await Dialogo.Aviso(this, "Error", $"No se pudo eliminar: {ex.Message}");
             }
         }
     }

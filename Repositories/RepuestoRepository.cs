@@ -17,10 +17,11 @@ namespace AlmacenCorzo.Repositories
             UnidadMedida   = r.IsDBNull(6) ? "cm" : r.GetString(6),
             Cantidad       = r.GetString(7),
             Precio         = r.GetString(8),
+            Variacion      = r.IsDBNull(9) ? string.Empty : r.GetString(9),
         };
 
         private const string SelectCols =
-            "id, codigo_distro, codigo_interno, id_tipo_repuesto, year, medida, unidad_medida, cantidad, precio";
+            "id, codigo_distro, codigo_interno, id_tipo_repuesto, year, medida, unidad_medida, cantidad, precio, variacion";
 
         public async Task<List<Repuesto>> ObtenerTodosAsync()
         {
@@ -68,9 +69,9 @@ namespace AlmacenCorzo.Repositories
             await conn.OpenAsync();
             await using var cmd = new SqliteCommand("""
                 INSERT INTO repuesto
-                    (codigo_distro, codigo_interno, id_tipo_repuesto, year, medida, unidad_medida, cantidad, precio)
+                    (codigo_distro, codigo_interno, id_tipo_repuesto, year, medida, unidad_medida, cantidad, precio, variacion)
                 VALUES
-                    (@cod_distro, @cod_interno, @id_tipo, @year, @medida, @unidad, @cantidad, @precio)
+                    (@cod_distro, @cod_interno, @id_tipo, @year, @medida, @unidad, @cantidad, @precio, @variacion)
                 RETURNING id
                 """, conn);
             cmd.Parameters.AddWithValue("@cod_distro", r.CodigoDistro);
@@ -81,6 +82,7 @@ namespace AlmacenCorzo.Repositories
             cmd.Parameters.AddWithValue("@unidad",      r.UnidadMedida);
             cmd.Parameters.AddWithValue("@cantidad",    r.Cantidad);
             cmd.Parameters.AddWithValue("@precio",      r.Precio);
+            cmd.Parameters.AddWithValue("@variacion",   r.Variacion);
             return (int)(long)(await cmd.ExecuteScalarAsync())!;
         }
 
@@ -97,7 +99,8 @@ namespace AlmacenCorzo.Repositories
                     medida           = @medida,
                     unidad_medida    = @unidad,
                     cantidad         = @cantidad,
-                    precio           = @precio
+                    precio           = @precio,
+                    variacion        = @variacion
                 WHERE id = @id
                 """, conn);
             cmd.Parameters.AddWithValue("@cod_distro", r.CodigoDistro);
@@ -108,6 +111,7 @@ namespace AlmacenCorzo.Repositories
             cmd.Parameters.AddWithValue("@unidad",      r.UnidadMedida);
             cmd.Parameters.AddWithValue("@cantidad",    r.Cantidad);
             cmd.Parameters.AddWithValue("@precio",      r.Precio);
+            cmd.Parameters.AddWithValue("@variacion",   r.Variacion);
             cmd.Parameters.AddWithValue("@id",          r.Id);
             return await cmd.ExecuteNonQueryAsync() > 0;
         }

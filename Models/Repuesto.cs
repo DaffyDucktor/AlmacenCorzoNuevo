@@ -11,5 +11,6 @@ namespace AlmacenCorzo.Models
         public string UnidadMedida { get; set; } = "cm";
         public string Cantidad { get; set; } = string.Empty;
         public string Precio { get; set; } = string.Empty;
+        public string Variacion { get; set; } = string.Empty;
     }
 }

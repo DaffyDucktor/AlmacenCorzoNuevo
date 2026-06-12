@@ -51,6 +51,16 @@ namespace AlmacenCorzo.Repositories
             return await cmd.ExecuteNonQueryAsync() > 0;
         }
 
+        public async Task<bool> TieneRepuestosAsync(int id)
+        {
+            await using var conn = ConexionDB.ObtenerConexion();
+            await conn.OpenAsync();
+            await using var cmd = new SqliteCommand(
+                "SELECT COUNT(*) FROM repuesto_marca WHERE id_marca = @id", conn);
+            cmd.Parameters.AddWithValue("@id", id);
+            return (long)(await cmd.ExecuteScalarAsync())! > 0;
+        }
+
         public async Task<bool> EliminarAsync(int id)
         {
             await using var conn = ConexionDB.ObtenerConexion();

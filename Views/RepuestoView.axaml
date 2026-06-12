@@ -5,22 +5,51 @@
     <Grid Margin="24">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
         <!-- Encabezado -->
-        <StackPanel Grid.Row="0" Margin="0,0,0,16">
+        <StackPanel Grid.Row="0" Margin="0,0,0,10">
             <TextBlock Text="Repuestos" Classes="Titulo"/>
             <TextBlock Text="Inventario completo de repuestos de autopartes" Classes="Subtitulo"/>
         </StackPanel>
 
+        <!-- Buscador global -->
+        <Border Grid.Row="1" Background="{DynamicResource FondoFormulaBar}"
+                BorderBrush="{DynamicResource BordeFormulaBar}"
+                BorderThickness="1" CornerRadius="8" Margin="0,0,0,8">
+            <Grid Height="36">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="Buscar" VerticalAlignment="Center"
+                           Margin="12,0,8,0" FontSize="12" FontWeight="SemiBold"
+                           Foreground="{DynamicResource TextFormulaBar}"/>
+                <TextBox Grid.Column="1" Name="TxtBuscarGlobal"
+                         BorderThickness="0" VerticalAlignment="Center"
+                         VerticalContentAlignment="Center"
+                         PlaceholderText="Escribe para filtrar todos los campos..."
+                         FontSize="13" Background="Transparent" Padding="10,0,6,0"
+                         Foreground="{DynamicResource TextFormulaBarValor}"
+                         TextChanged="TxtBuscarGlobal_TextChanged"/>
+                <Button Grid.Column="2" Content="X" Classes="BtnLimpiar"
+                        VerticalAlignment="Center" Margin="0,0,6,0"
+                        Click="LimpiarBusqueda_Click" FontSize="11" Padding="8,2"/>
+            </Grid>
+        </Border>
+
         <!-- Tabla -->
-        <Border Grid.Row="1" Classes="Tarjeta">
+        <Border Grid.Row="2" Classes="Tarjeta">
+
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
 
                 <!-- Barra de fórmula -->
@@ -62,21 +91,43 @@
                           SelectionChanged="Grid_SelectionChanged"
                           CurrentCellChanged="Grid_CurrentCellChanged">
                     <DataGrid.Columns>
-                        <DataGridTextColumn Header="ID"           Binding="{Binding Id}"            Width="0.5*"/>
-                        <DataGridTextColumn Header="Cód. Distro"  Binding="{Binding CodigoDistro}"  Width="1.5*"/>
-                        <DataGridTextColumn Header="Cód. Interno" Binding="{Binding CodigoInterno}" Width="1.5*"/>
+                        <DataGridTextColumn Header="ID"           Binding="{Binding Id}"            Width="0.25*"/>
+                        <DataGridTextColumn Header="Cód. Distro"  Binding="{Binding CodigoDistro}"  Width="1*"/>
+                        <DataGridTextColumn Header="Cód. Interno" Binding="{Binding CodigoInterno}" Width="1*"/>
                         <DataGridTextColumn Header="Tipo"         Binding="{Binding NombreTipo}"    Width="1.5*"/>
                         <DataGridTextColumn Header="Año"          Binding="{Binding Year}"          Width="0.8*"/>
-                        <DataGridTextColumn Header="Medida"       Binding="{Binding MedidaDisplay}"  Width="1*"/>
+                        <DataGridTextColumn Header="Variacion"    Binding="{Binding Variacion}"     Width="1.5*"/>
+                        <DataGridTextColumn Header="Medida"       Binding="{Binding MedidaDisplay}" Width="1*"/>
                         <DataGridTextColumn Header="Cantidad"     Binding="{Binding Cantidad}"      Width="1*"/>
-                        <DataGridTextColumn Header="Precio"       Binding="{Binding Precio}"        Width="1*"/>
+                        <DataGridTextColumn Header="Precio (S/.)" Binding="{Binding Precio}"        Width="1*"/>
                     </DataGrid.Columns>
                 </DataGrid>
+
+                <Border Grid.Row="2" Background="{DynamicResource FondoFormulaBar}"
+                        BorderBrush="{DynamicResource BordeFormulaBar}"
+                        BorderThickness="0,1,0,0" CornerRadius="0,0,8,8">
+                    <Grid Margin="10,5">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Button Grid.Column="0" Name="BtnAnterior" Content="← Ant."
+                                Classes="BtnSecundario" Click="Anterior_Click"
+                                Height="26" Padding="10,0" FontSize="11" IsEnabled="False"/>
+                        <TextBlock Grid.Column="1" Name="TxtPagina"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"
+                                   FontSize="11" Foreground="{DynamicResource TextSubtitulo}"/>
+                        <Button Grid.Column="2" Name="BtnSiguiente" Content="Sig. →"
+                                Classes="BtnSecundario" Click="Siguiente_Click"
+                                Height="26" Padding="10,0" FontSize="11" IsEnabled="False"/>
+                    </Grid>
+                </Border>
             </Grid>
         </Border>
 
         <!-- Formulario -->
-        <Border Grid.Row="2" Classes="TarjetaFormulario">
+        <Border Grid.Row="3" Classes="TarjetaFormulario">
             <StackPanel Spacing="10">
 
                 <!-- Indicador de modo + Limpiar -->
@@ -172,22 +223,50 @@
                                      Margin="0,0,4,0"
                                      GotFocus="TxtMedida_GotFocus" TextChanged="TxtMedida_TextChanged"/>
                             <ComboBox Grid.Column="1" Name="CmbUnidad" Classes="ComboEstilo">
+                                <ComboBoxItem IsEnabled="False" Content="LONGITUD"
+                                              FontSize="9" FontWeight="Bold"
+                                              Foreground="{DynamicResource TextSubtitulo}"
+                                              Padding="8,6,8,2"/>
                                 <ComboBoxItem Content="cm"/>
                                 <ComboBoxItem Content="mm"/>
                                 <ComboBoxItem Content="m"/>
-                                <ComboBoxItem Content="pulg"/>
+                                <ComboBoxItem Content="in"/>
+                                <ComboBoxItem Content="ft"/>
+                                <ComboBoxItem Content="μm"/>
+                                <ComboBoxItem IsEnabled="False" Content="VOLUMEN"
+                                              FontSize="9" FontWeight="Bold"
+                                              Foreground="{DynamicResource TextSubtitulo}"
+                                              Padding="8,6,8,2"/>
                                 <ComboBoxItem Content="ml"/>
                                 <ComboBoxItem Content="L"/>
+                                <ComboBoxItem Content="fl oz"/>
+                                <ComboBoxItem Content="qt"/>
+                                <ComboBoxItem Content="gal"/>
+                                <ComboBoxItem Content="cm³"/>
+                                <ComboBoxItem IsEnabled="False" Content="PESO"
+                                              FontSize="9" FontWeight="Bold"
+                                              Foreground="{DynamicResource TextSubtitulo}"
+                                              Padding="8,6,8,2"/>
                                 <ComboBoxItem Content="kg"/>
                                 <ComboBoxItem Content="g"/>
+                                <ComboBoxItem Content="lb"/>
+                                <ComboBoxItem IsEnabled="False" Content="UNIDADES COMERCIALES"
+                                              FontSize="9" FontWeight="Bold"
+                                              Foreground="{DynamicResource TextSubtitulo}"
+                                              Padding="8,6,8,2"/>
+                                <ComboBoxItem Content="und"/>
+                                <ComboBoxItem Content="par"/>
+                                <ComboBoxItem Content="kit"/>
+                                <ComboBoxItem Content="set"/>
                             </ComboBox>
                         </Grid>
                     </StackPanel>
                 </Grid>
 
-                <!-- Fila 2: cantidad, precio, marca + selectores -->
+                <!-- Fila 2: cantidad, precio, variación, marca + selectores -->
                 <Grid>
                     <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="*"/>
@@ -201,13 +280,18 @@
                                  GotFocus="TxtCantidad_GotFocus" TextChanged="TxtCantidad_TextChanged"/>
                     </StackPanel>
                     <StackPanel Grid.Column="1" Margin="0,0,8,0">
-                        <TextBlock Text="Precio" Classes="Etiqueta"/>
+                        <TextBlock Text="Precio (S/.)" Classes="Etiqueta"/>
                         <TextBox Name="TxtPrecio" Classes="CampoTexto"
                                  GotFocus="TxtPrecio_GotFocus" TextChanged="TxtPrecio_TextChanged"/>
                     </StackPanel>
+                    <StackPanel Grid.Column="2" Margin="0,0,8,0">
+                        <TextBlock Text="Variación" Classes="Etiqueta"/>
+                        <TextBox Name="TxtVariacion" Classes="CampoTexto"
+                                 GotFocus="TxtVariacion_GotFocus" TextChanged="TxtVariacion_TextChanged"/>
+                    </StackPanel>
 
                     <!-- Marca (selección única con búsqueda) -->
-                    <StackPanel Grid.Column="2" Margin="0,0,8,0">
+                    <StackPanel Grid.Column="3" Margin="0,0,8,0">
                         <TextBlock Text="Marca" Classes="Etiqueta"/>
                         <Button Name="BtnMarca" Classes="SelectorDropdown" Click="BtnMarca_Click">
                             <TextBlock Name="TxtResumenMarca" Text="Sin selección" FontSize="12"/>
@@ -238,7 +322,7 @@
                     </StackPanel>
 
                     <!-- Modelos (multi-select con búsqueda) -->
-                    <StackPanel Grid.Column="3" Margin="0,0,8,0">
+                    <StackPanel Grid.Column="4" Margin="0,0,8,0">
                         <TextBlock Text="Modelos" Classes="Etiqueta"/>
                         <Button Name="BtnModelos" Classes="SelectorDropdown" Click="BtnModelos_Click">
                             <TextBlock Name="TxtResumenModelos" Text="Sin selección" FontSize="12"/>
@@ -262,7 +346,7 @@
                     </StackPanel>
 
                     <!-- Motores (multi-select con búsqueda) -->
-                    <StackPanel Grid.Column="4">
+                    <StackPanel Grid.Column="5">
                         <TextBlock Text="Motores" Classes="Etiqueta"/>
                         <Button Name="BtnMotores" Classes="SelectorDropdown" Click="BtnMotores_Click">
                             <TextBlock Name="TxtResumenMotores" Text="Sin selección" FontSize="12"/>

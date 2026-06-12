@@ -5,20 +5,47 @@
     <Grid Margin="24">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <StackPanel Grid.Row="0" Margin="0,0,0,16">
+        <StackPanel Grid.Row="0" Margin="0,0,0,10">
             <TextBlock Text="Motores" Classes="Titulo"/>
             <TextBlock Text="Gestión de códigos de motor" Classes="Subtitulo"/>
         </StackPanel>
 
-        <Border Grid.Row="1" Classes="Tarjeta">
+        <Border Grid.Row="1" Background="{DynamicResource FondoFormulaBar}"
+                BorderBrush="{DynamicResource BordeFormulaBar}"
+                BorderThickness="1" CornerRadius="8" Margin="0,0,0,8">
+            <Grid Height="36">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="Buscar" VerticalAlignment="Center"
+                           Margin="12,0,8,0" FontSize="12" FontWeight="SemiBold"
+                           Foreground="{DynamicResource TextFormulaBar}"/>
+                <TextBox Grid.Column="1" Name="TxtBuscarGlobal"
+                         BorderThickness="0" VerticalAlignment="Center"
+                         VerticalContentAlignment="Center"
+                         PlaceholderText="Escribe para filtrar todos los campos..."
+                         FontSize="13" Background="Transparent" Padding="10,0,6,0"
+                         Foreground="{DynamicResource TextFormulaBarValor}"
+                         TextChanged="TxtBuscarGlobal_TextChanged"/>
+                <Button Grid.Column="2" Content="X" Classes="BtnLimpiar"
+                        VerticalAlignment="Center" Margin="0,0,6,0"
+                        Click="LimpiarBusqueda_Click" FontSize="11" Padding="8,2"/>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="2" Classes="Tarjeta">
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
 
                 <Border Grid.Row="0" Background="{DynamicResource FondoFormulaBar}"
@@ -66,12 +93,32 @@
                         <DataGridTextColumn Header="Código" Binding="{Binding Codigo}" Width="4*"/>
                     </DataGrid.Columns>
                 </DataGrid>
+
+                <Border Grid.Row="2" Background="{DynamicResource FondoFormulaBar}"
+                        BorderBrush="{DynamicResource BordeFormulaBar}"
+                        BorderThickness="0,1,0,0" CornerRadius="0,0,8,8">
+                    <Grid Margin="10,5">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Button Grid.Column="0" Name="BtnAnterior" Content="← Ant."
+                                Classes="BtnSecundario" Click="Anterior_Click"
+                                Height="26" Padding="10,0" FontSize="11" IsEnabled="False"/>
+                        <TextBlock Grid.Column="1" Name="TxtPagina"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"
+                                   FontSize="11" Foreground="{DynamicResource TextSubtitulo}"/>
+                        <Button Grid.Column="2" Name="BtnSiguiente" Content="Sig. →"
+                                Classes="BtnSecundario" Click="Siguiente_Click"
+                                Height="26" Padding="10,0" FontSize="11" IsEnabled="False"/>
+                    </Grid>
+                </Border>
             </Grid>
         </Border>
 
-        <Border Grid.Row="2" Classes="TarjetaFormulario">
+        <Border Grid.Row="3" Classes="TarjetaFormulario">
             <StackPanel Spacing="10">
-                <!-- Indicador de modo + Limpiar -->
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
@@ -96,9 +143,7 @@
                     <Button Grid.Column="1" Content="× Limpiar" Classes="BtnLimpiar"
                             VerticalAlignment="Center" Click="Limpiar_Click"/>
                 </Grid>
-                <!-- Separador -->
                 <Border Height="1" Background="{DynamicResource BordeFormulaBar}"/>
-                <!-- Campo + Botones -->
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
